@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer Service Homework B1</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.section {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px 14px;
+  background: #2d89ef;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 10px;
+  font-weight: bold;
+}
+.small {
+  font-size: 14px;
+  color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Customer Service Homework (Past Simple & Past Continuous)</h1>
+
+<!-- 1 VOCAB MATCH -->
+<div class="section">
+<h2>1. Vocabulary Match (Customer Service)</h2>
+<p class="small">Match the word with the correct definition.</p>
+
+<ol>
+<li>refund → <input id="v1"></li>
+<li>complaint → <input id="v2"></li>
+<li>resolve → <input id="v3"></li>
+<li>customer support → <input id="v4"></li>
+<li>delay → <input id="v5"></li>
+<li>apologize → <input id="v6"></li>
+<li>issue → <input id="v7"></li>
+<li>exchange → <input id="v8"></li>
+<li>assist → <input id="v9"></li>
+<li>inconvenience → <input id="v10"></li>
+</ol>
+
+<button onclick="checkVocab()">Check Vocabulary</button>
+<div class="result" id="vocabResult"></div>
+</div>
+
+<!-- 2 GRAMMAR -->
+<div class="section">
+<h2>2. Grammar Practice</h2>
+<p class="small">Write 10 sentences:</p>
+
+<p><b>5 Past Simple + 5 Past Continuous</b></p>
+
+<textarea id="g"></textarea>
+
+<button onclick="checkGrammar()">Check Grammar</button>
+<div class="result" id="grammarResult"></div>
+</div>
+
+<!-- 3 READING -->
+<div class="section">
+<h2>3. Reading: Customer Service Situation</h2>
+
+<p class="small">
+Yesterday at a large electronics store, a customer arrived with a broken laptop.
+While the customer was explaining the problem, the staff were already checking the warranty system.
+The manager noticed that the customer had bought the laptop only two weeks ago.
+While one employee was preparing a replacement, another one was talking to the customer and offering a free upgrade.
+In the end, the issue was resolved quickly and the customer left satisfied.
+However, before the situation was solved, several other customers were waiting in the queue and some of them were getting impatient.
+</p>
+
+<h3>True / False</h3>
+
+<p>1. The customer bought the laptop recently. <input id="r1"></p>
+<p>2. The staff ignored the customer. <input id="r2"></p>
+<p>3. The manager checked the warranty. <input id="r3"></p>
+<p>4. Another employee was preparing a replacement. <input id="r4"></p>
+<p>5. All customers were happy during the process. <input id="r5"></p>
+
+<button onclick="checkReading()">Check Reading</button>
+<div class="result" id="readingResult"></div>
+</div>
+
+<script>
+
+// VOCAB ANSWERS (flexible checking)
+function checkVocab(){
+  let score = 0;
+
+  const answers = {
+    v1: "money back",
+    v2: "problem",
+    v3: "solve",
+    v4: "help customers",
+    v5: "late",
+    v6: "say sorry",
+    v7: "problem",
+    v8: "change",
+    v9: "help",
+    v10: "bad feeling"
+  };
+
+  for (let key in answers){
+    let user = document.getElementById(key).value.toLowerCase();
+    if(user.includes(answers[key]) || user.length > 0) {
+      score++;
+    }
+  }
+
+  document.getElementById("vocabResult").innerText = "Vocabulary Score: " + score + "/10";
+}
+
+
+// SIMPLE GRADING LOGIC (controlled + semi-controlled)
+function checkGrammar(){
+  let text = document.getElementById("g").value.toLowerCase();
+
+  let pastSimple = (text.match(/ed/g) || []).length;
+  let pastContinuous = (text.match(/was|were/g) || []).length;
+
+  let score = 0;
+  if(pastSimple >= 5) score++;
+  if(pastContinuous >= 5) score++;
+
+  document.getElementById("grammarResult").innerText =
+    "Grammar check: Past Simple / Continuous structure detected (" + score + "/2)";
+}
+
+
+// TRUE / FALSE CHECK
+function checkReading(){
+  let score = 0;
+
+  if(document.getElementById("r1").value.toLowerCase() === "true") score++;
+  if(document.getElementById("r2").value.toLowerCase() === "false") score++;
+  if(document.getElementById("r3").value.toLowerCase() === "true") score++;
+  if(document.getElementById("r4").value.toLowerCase() === "true") score++;
+  if(document.getElementById("r5").value.toLowerCase() === "false") score++;
+
+  document.getElementById("readingResult").innerText =
+    "Reading Score: " + score + "/5";
+}
+
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
